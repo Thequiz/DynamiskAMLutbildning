@@ -61,6 +61,7 @@
             transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(201, 154, 85, 0.25);
             width: 100%;
         }
+        .button-link { display: block; text-align: center; text-decoration: none; }
         .button:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(201, 154, 85, 0.34); }
         .button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         select {
@@ -206,6 +207,14 @@
 
                 <button class="button" id="startBtn" onclick="loadQuiz()">🎓 Starta Utbildning</button>
             </div>
+
+            <section class="card" aria-labelledby="motoriseradTitle">
+                <h2 class="section-title" id="motoriseradTitle">Fördjupningsmodul</h2>
+                <p style="margin-bottom: 20px; line-height: 1.7;">
+                    Motoriserad penningtvätt · en genomgång av risker och upplägg i fordonssektorn.
+                </p>
+                <a class="button button-link" href="modus/motoriserad-penningtvatt/">🚗 Öppna modulen</a>
+            </section>
 
             <div id="reportsSection" style="display: none;" class="card">
                 <h2 class="section-title">Rapporter som Ligger Till Grund</h2>
