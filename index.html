@@ -64,13 +64,32 @@
         .button:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(201, 154, 85, 0.34); }
         .button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         select {
-            width: 100%; padding: 16px; font-size: 1.05em; border-radius: 12px;
-            border: 2px solid var(--border); background: rgba(255, 255, 255, 0.05);
-            color: var(--text); font-family: 'DM Sans', sans-serif;
-            cursor: pointer; transition: all 0.3s ease; margin-bottom: 25px;
+            display: block; width: 100%; min-height: 56px; padding: 14px 46px 14px 16px; color-scheme: light;
+            font-size: 1.05em; line-height: 1.4; border-radius: 12px;
+            border: 2px solid #c99a55; background-color: #fffaf0;
+            color: #172b3a; font-family: 'DM Sans', sans-serif;
+            cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 25px;
         }
-        select:hover { border-color: var(--accent-light); background: rgba(255, 255, 255, 0.08); }
-        select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 154, 85, 0.10); }
+        select option { background-color: #fffaf0; color: #172b3a; padding: 10px 12px; }
+        select option:checked { background-color: #dce7e5; color: #172b3a; font-weight: 700; }
+        select:hover { border-color: var(--accent-light); }
+        select:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; border-color: var(--accent); }
+        @media (max-width: 640px) {
+            .container { padding: 24px 12px; }
+            header { margin-bottom: 32px; }
+            h1 { font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.05; }
+            .subtitle { font-size: 1rem; }
+            .card { padding: 24px 18px; border-radius: 16px; }
+            .section-title { font-size: 1.65rem; gap: 10px; }
+            .section-title::before { height: 30px; }
+            select { min-height: 52px; padding: 13px 40px 13px 13px; font-size: 1rem; margin-bottom: 18px; }
+            .button { padding: 14px 18px; font-size: 1rem; }
+        }
+        @media (max-width: 380px) {
+            .container { padding: 20px 8px; }
+            .card { padding: 20px 14px; }
+        }
         .theme-info {
             background: rgba(233, 69, 96, 0.1); border: 2px solid var(--accent);
             border-radius: 12px; padding: 20px; margin-bottom: 25px;
@@ -178,11 +197,11 @@
                 </p>
                 
                 <select id="themeSelect">
-                    <option value="allmän">Allmän penningtvätt (bred översikt)</option>
-                    <option value="kryptovalutor">Kryptovalutor och digitala tillgångar</option>
-                    <option value="fastigheter">Fastighetsmarknaden</option>
-                    <option value="skalbolag">Skalbolag och komplex ägarstruktur</option>
-                    <option value="banker">Bankernas roll och ansvar</option>
+                    <option value="allmän">Allmän penningtvätt</option>
+                    <option value="kryptovalutor">Krypto och digitala tillgångar</option>
+                    <option value="fastigheter">Fastigheter</option>
+                    <option value="skalbolag">Skalbolag och ägarstruktur</option>
+                    <option value="banker">Bankernas ansvar</option>
                 </select>
 
                 <button class="button" id="startBtn" onclick="loadQuiz()">🎓 Starta Utbildning</button>
